@@ -10,12 +10,17 @@ var current_property: String
 var source_node: SourceNode
 var nodes: Array[ResourceNode]
 
+var resource_dialog: EditorFileDialog
+
 #region built-in_functions
 func _ready() -> void:
 	# Attach header controls
 	%LoadButton.pressed.connect(_on_load_pressed)
 	%PropertySelect.item_selected.connect(_on_property_selected)
 	%SaveButton.pressed.connect(_on_save_pressed)
+	resource_dialog = EditorFileDialog.new()
+	resource_dialog.add_filter("*.res")
+	resource_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 #endregion built-in_functions
 
 

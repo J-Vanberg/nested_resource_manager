@@ -57,3 +57,26 @@ oversampling_override = 1.0
 initial_position = 2
 size = Vector2i(250, 100)
 dialog_autowrap = true
+
+[node name="PopupMenuConnection" type="PopupMenu" parent="." unique_id=1160672279]
+item_count = 1
+item_0/text = "Delete Connection"
+item_0/id = 0
+
+[node name="PopupMenuGrid" type="PopupMenu" parent="." unique_id=888260725]
+oversampling_override = 1.0
+size = Vector2i(159, 100)
+item_count = 1
+item_0/text = "Add Resource..."
+item_0/id = 0
+
+[node name="PopupMenuNode" type="PopupMenu" parent="." unique_id=1467384064]
+item_count = 1
+item_0/text = "Delete Resource"
+item_0/id = 0
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1804731334]
+title = "Open a File"
+file_mode = 0
+display_mode = 1
+filters = PackedStringArray("*.res")
