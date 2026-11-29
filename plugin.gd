@@ -7,13 +7,11 @@ var undo_redo : EditorUndoRedoManager
 
 func _enter_tree() -> void:
 	editor = load(get_script().resource_path.get_base_dir() + "/editor.tscn").instantiate()
-	editor.editor_interface = get_editor_interface()
-	if editor.editor_interface == null:
-		editor.editor_interface = Engine.get_singleton("EditorInterface")
+	editor.editor_interface = EditorInterface
 
 	editor.editor_plugin = self
 	undo_redo = get_undo_redo()
-	get_editor_interface().get_editor_main_screen().add_child(editor)
+	EditorInterface.get_editor_main_screen().add_child(editor)
 	_make_visible(false)
 
 
@@ -37,4 +35,4 @@ func _has_main_screen():
 
 func _get_plugin_icon():
 	# Until I add an actual icon, this'll do.
-	return get_editor_interface().get_base_control().get_theme_icon("GraphEdit", "EditorIcons")
+	return EditorInterface.get_base_control().get_theme_icon("GraphEdit", "EditorIcons")
