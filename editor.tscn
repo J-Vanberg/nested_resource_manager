@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://htoby2msnxil"]
 
 [ext_resource type="Script" uid="uid://d1l6vi0wuov1a" path="res://addons/nested_resource_manager/editor.gd" id="1_nmk6h"]
+[ext_resource type="Texture2D" uid="uid://bslld76qojotf" path="res://addons/nested_resource_manager/assets/Tools.svg" id="2_ecb20"]
+[ext_resource type="PackedScene" uid="uid://cvk02ovnifqxh" path="res://addons/nested_resource_manager/nre_settings.tscn" id="3_2ubyr"]
 
 [node name="Editor" type="MarginContainer" unique_id=1413917249]
 anchors_preset = 15
@@ -24,23 +26,35 @@ layout_mode = 2
 dragging_enabled = false
 vertical = true
 
-[node name="HeaderControls" type="HBoxContainer" parent="MainView" unique_id=88095207]
+[node name="ToolbarButtons" type="HBoxContainer" parent="MainView" unique_id=1180590279]
+unique_name_in_owner = true
+editor_description = "Controls underneath this container will be cloned and added to the ResourceGraphEditor toolbar in the same order as currently displayed."
+visible = false
 layout_mode = 2
 
-[node name="LoadButton" type="Button" parent="MainView/HeaderControls" unique_id=2005686312]
+[node name="SettingsButton" type="Button" parent="MainView/ToolbarButtons" unique_id=1405063952]
+layout_mode = 2
+tooltip_text = "Open settings..."
+icon = ExtResource("2_ecb20")
+
+[node name="LegacyControls" type="HBoxContainer" parent="MainView" unique_id=88095207]
+visible = false
+layout_mode = 2
+
+[node name="LoadButton" type="Button" parent="MainView/LegacyControls" unique_id=2005686312]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Loads the currently selected node in the scene tree for editing."
 text = "Load Selected Node"
 
-[node name="PropertySelect" type="OptionButton" parent="MainView/HeaderControls" unique_id=572082902]
+[node name="PropertySelect" type="OptionButton" parent="MainView/LegacyControls" unique_id=572082902]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 tooltip_text = "Select the property to edit."
 disabled = true
 
-[node name="SaveButton" type="Button" parent="MainView/HeaderControls" unique_id=1270997646]
+[node name="SaveButton" type="Button" parent="MainView/LegacyControls" unique_id=1270997646]
 unique_name_in_owner = true
 layout_mode = 2
 disabled = true
@@ -59,6 +73,8 @@ size = Vector2i(250, 100)
 dialog_autowrap = true
 
 [node name="PopupMenuConnection" type="PopupMenu" parent="." unique_id=1160672279]
+oversampling_override = 1.0
+size = Vector2i(182, 100)
 item_count = 1
 item_0/text = "Delete Connection"
 item_0/id = 0
@@ -71,12 +87,22 @@ item_0/text = "Add Resource..."
 item_0/id = 0
 
 [node name="PopupMenuNode" type="PopupMenu" parent="." unique_id=1467384064]
+oversampling_override = 1.0
+size = Vector2i(167, 100)
 item_count = 1
 item_0/text = "Delete Resource"
 item_0/id = 0
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1804731334]
+oversampling_override = 1.0
 title = "Open a File"
 file_mode = 0
 display_mode = 1
 filters = PackedStringArray("*.res")
+
+[node name="SettingsDialog" type="AcceptDialog" parent="." unique_id=2139754277]
+unique_name_in_owner = true
+
+[node name="Settings" parent="SettingsDialog" unique_id=1944733732 instance=ExtResource("3_2ubyr")]
+
+[connection signal="pressed" from="MainView/ToolbarButtons/SettingsButton" to="." method="_on_settings_button_pressed"]

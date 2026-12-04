@@ -21,6 +21,13 @@ func _ready() -> void:
 	resource_dialog = EditorFileDialog.new()
 	resource_dialog.add_filter("*.res")
 	resource_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+
+	# Copy controls into the graph edit's bar
+	var menu: HBoxContainer = %ResourceGraphEditor.get_menu_hbox()
+	for child in %ToolbarButtons.get_children():
+		menu.add_child(child.duplicate())
+	%ToolbarButtons.hide()
+
 #endregion built-in_functions
 
 
@@ -100,6 +107,10 @@ func _show_error(message: String) -> void:
 
 
 func _convert_resource() -> void:
-
 	pass
+
+
+func _on_settings_button_pressed() -> void:
+	%SettingsDialog.popup_centered()
+
 #endregion private_functions
