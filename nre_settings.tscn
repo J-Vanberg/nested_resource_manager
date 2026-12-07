@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://b8hd73jb46561" path="res://addons/nested_resource_manager/nre_settings.gd" id="1_wt5nn"]
 
 [node name="NreSettings" type="ScrollContainer" unique_id=1944733732]
-custom_minimum_size = Vector2(500, 480)
+custom_minimum_size = Vector2(500, 300)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -320.0
-offset_bottom = -60.0
+offset_right = -460.0
+offset_bottom = -240.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wt5nn")
@@ -24,11 +24,9 @@ size_flags_vertical = 3
 columns = 2
 
 [node name="WorkspaceStorageModeLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1233736007]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 text = "Workspace Storage Mode"
-autowrap_mode = 2
 
 [node name="WorkspaceStorageMode" type="OptionButton" parent="VBoxContainer/GridContainer" unique_id=1033139181]
 layout_mode = 2
@@ -45,10 +43,8 @@ popup/item_2/text = "Store with Source"
 popup/item_2/id = 2
 
 [node name="WorkspaceStoragePathLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=282963489]
-custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Workspace Storage Path"
-autowrap_mode = 2
 
 [node name="WorkspaceStoragePath" type="LineEdit" parent="VBoxContainer/GridContainer" unique_id=1582507448]
 layout_mode = 2
@@ -58,20 +54,16 @@ text = "res://addons/nested_resource_manager/save_data"
 placeholder_text = "Filepath to save Workspace to..."
 
 [node name="WorkspaceDiscardOrphansLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=259513370]
-custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Discard Orphaned Resources"
-autowrap_mode = 2
 
 [node name="WorkspaceDiscardOrphans" type="CheckBox" parent="VBoxContainer/GridContainer" unique_id=921156259]
 layout_mode = 2
 tooltip_text = "When checked, orphaned resources will not be saved when closing a node in the editor."
 
 [node name="WorkspaceOrphanStorageModeLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1500726475]
-custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Orphaned Resource Storage Mode"
-autowrap_mode = 2
 
 [node name="WorkspaceOrphanStorageMode" type="OptionButton" parent="VBoxContainer/GridContainer" unique_id=202457469]
 layout_mode = 2

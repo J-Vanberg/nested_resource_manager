@@ -113,4 +113,66 @@ func _convert_resource() -> void:
 func _on_settings_button_pressed() -> void:
 	%SettingsDialog.popup_centered()
 
+
 #endregion private_functions
+
+#region public_functions
+## Triggered when a node has been selected in the Scene Tree.
+func on_node_selected() -> void:
+	# TODO
+	# Check for changes to the workspace (or has one even been loaded?)
+	# Prompt the user to save the current workspace
+	# Load the new workspace
+	pass
+
+
+## Triggered when the user left-clicks anywhere in the editor.
+func on_left_click() -> void:
+	# TODO
+	# Close open context menus
+	pass
+
+
+## Triggered when the user right-clicks anywhere in the editor.
+func on_right_click() -> void:
+	# TODO
+	# Close the context menu
+	# Determine the context menu to open depending on what the cursor is over
+	pass
+
+
+## Closes the currently open context menu.
+func close_context_menu() -> void:
+	# TODO
+	# Check if there is an open context menu
+	# Hide the context menu
+	pass
+
+
+## Opens a context menu for the object underneath the cursor.
+func open_context_menu() -> void:
+	# TODO
+	# Check what type of object the mouse is over
+	# Open the relevant context menu
+	pass
+
+
+func load_selected_node() -> void:
+	pass
+
+
+func create_source_node() -> void:
+	pass
+
+
+func create_resource_node() -> void:
+	pass
+
+
+func get_resource_properties() -> void:
+	pass
+
+
+func save_workspace() -> void:
+	pass
+#endregion public_functions
